@@ -26,3 +26,7 @@ npm test
 
 ## License
 Apache-2.0
+
+## Verification Notes
+- `db_write` in `examples/sample-snapshot.json` is an **intentional synthetic fixture** (`mode: "write"`, `last_test_status: "untested"`) proving this bridge emits `UNTESTED_WRITE_TOOL_WARNING` and marks EU AI Act Art. 12 readiness as `REVIEW_REQUIRED`. Do not treat it as a live tested write connector.
+- `sha256` uses recursive sorted-key `stableStringify()` so mutations to nested fields inside `mcp_tools`, `metrics`, `eu_ai_act_art_12`, or `warnings` always change the receipt digest (covered by Test 11). Pass `{ timestamp }` for deterministic replay.

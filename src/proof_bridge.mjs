@@ -2,6 +2,12 @@ import crypto from 'node:crypto';
 
 const SENSITIVE_KEYS = ['api_key', 'token', 'secret', 'password', 'authorization', 'credential'];
 
+function stableStringify(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return "[" + value.map(stableStringify).join(",") + "]";
+  const keys = Object.keys(value).sort();
+  return "{" + keys.map(k => JSON.stringify(k) + ":" + stableStringify(value[k])).join(",") + "}";
+}
 function sanitize(obj) {
   if (obj === null || typeof obj !== 'object') return obj;
   if (Array.isArray(obj)) return obj.map(sanitize);
@@ -16,7 +22,7 @@ function sanitize(obj) {
   return out;
 }
 
-export function generateProofReceipt(rawSnapshot) {
+export function generateProofReceipt(rawSnapshot, options = {}) {
   if (!rawSnapshot || typeof rawSnapshot !== 'object') {
     throw new Error('Invalid snapshot: must be an object');
   }
@@ -66,10 +72,10 @@ export function generateProofReceipt(rawSnapshot) {
       notes: 'EU AI Act Article 12 requires accurate logging and traceability of automated tool execution.'
     },
     warnings,
-    timestamp: new Date().toISOString()
+    timestamp: options.timestamp || new Date().toISOString()
   };
 
-  const canonicalString = JSON.stringify(canonicalPayload, Object.keys(canonicalPayload).sort());
+  const canonicalString = stableStringify(canonicalPayload);
   const sha256Hash = crypto.createHash('sha256').update(canonicalString).digest('hex');
 
   return {

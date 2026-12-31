@@ -114,3 +114,13 @@ test('10. Commercial tag presence', () => {
     pricing: null
   });
 });
+
+test('11. Recursive canonical SHA-256: nested field mutation changes sha256', () => {
+  const ts = '2026-12-31T00:00:00.000Z';
+  const a = generateProofReceipt({ workspaces: ['w'], projects: ['p'], mcp_tools: [{ name: 't1', mode: 'read', last_test_status: 'pass', latency_ms: 5 }] }, { timestamp: ts });
+  const b = generateProofReceipt({ workspaces: ['w'], projects: ['p'], mcp_tools: [{ name: 't1', mode: 'read', last_test_status: 'pass', latency_ms: 99 }] }, { timestamp: ts });
+  const c = generateProofReceipt({ workspaces: ['w'], projects: ['p'], mcp_tools: [{ name: 't1', mode: 'read', last_test_status: 'pass', latency_ms: 5 }] }, { timestamp: ts });
+  assert.notEqual(a.sha256, b.sha256, 'nested latency_ms mutation must change SHA-256');
+  assert.equal(a.sha256, c.sha256, 'identical snapshots with fixed timestamp must match');
+  assert.equal(a.commercial_tag.pricing, null);
+});
