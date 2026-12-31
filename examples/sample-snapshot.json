@@ -1,0 +1,19 @@
+{
+  "workspaces": ["default"],
+  "projects": ["verity-core"],
+  "mcp_tools": [
+    {
+      "name": "fs_read",
+      "mode": "read",
+      "last_test_status": "pass",
+      "latency_ms": 12,
+      "api_key": "secret-token-123"
+    },
+    {
+      "name": "db_write",
+      "mode": "write",
+      "last_test_status": "untested",
+      "latency_ms": 0
+    }
+  ]
+}

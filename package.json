@@ -1,0 +1,15 @@
+{
+  "name": "dreamnet-sumcode-proof-bridge",
+  "version": "1.0.0",
+  "description": "Proof Mode for SumCode: signed canonical receipts + AI BOM readiness summary from tool-test snapshots",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["sumcode", "proof", "ai-act", "receipt", "zero-dep"],
+  "author": "Brandon Ducar",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
